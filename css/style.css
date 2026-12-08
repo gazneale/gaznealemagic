@@ -743,7 +743,9 @@ a { color: inherit; }
 }
 
 /* edge wear on the polaroid frames — scuffed paper, heavier at corners.
-   Overlay only: keeps box-shadows, tapes and photos intact. */
+   Overlay only: keeps box-shadows, tapes and photos intact.
+   Four baked patterns (wear-1..4), some mirrored, cycled per instance
+   so no two frames wear the same way. */
 .snap::after,
 .about-portrait::after,
 .flyer-photo::after,
@@ -756,8 +758,33 @@ a { color: inherit; }
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: url("../images/wear-overlay.png");
+  background: url("../images/wear-1.png");
   background-size: 100% 100%;
+}
+
+/* variant 2 — mirrored */
+.snap-b::after,
+.flyers .flyer:nth-of-type(2) .flyer-photo::after,
+.projects-grid .project:nth-of-type(2) .project-photo::after,
+.photo-grid .photo-trigger:nth-child(4n+2)::after,
+.video-punk::after {
+  background-image: url("../images/wear-2.png");
+  transform: scaleX(-1);
+}
+
+/* variant 3 */
+.snap-c::after,
+.flyers .flyer:nth-of-type(1) .flyer-photo::after,
+.photo-grid .photo-trigger:nth-child(4n+3)::after {
+  background-image: url("../images/wear-3.png");
+}
+
+/* variant 4 — mirrored */
+.projects-grid .project:nth-of-type(1) .project-photo::after,
+.photo-grid .photo-trigger:nth-child(4n+4)::after,
+.about-portrait::after {
+  background-image: url("../images/wear-4.png");
+  transform: scaleX(-1);
 }
 
 /* ---------- Reviews ---------- */

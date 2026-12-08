@@ -607,6 +607,7 @@ a { color: inherit; }
 .flyer .flyer-sub { font-family: var(--scrawl); color: var(--red); font-size: 1rem; margin-bottom: 1.4rem; }
 .flyer-photo,
 .photo-slot {
+  position: relative;
   margin: 0 0 1.5rem;
   background: #fdfbf5;
   padding: 9px 9px 30px;
@@ -656,6 +657,7 @@ a { color: inherit; }
 }
 .project:hover { border-color: var(--red); transform: rotate(-0.5deg); }
 .project-photo {
+  position: relative;
   background: #fdfbf5;
   padding: 8px 8px 26px;
   margin-bottom: 1.4rem;
@@ -731,12 +733,31 @@ a { color: inherit; }
 .photo-grid > *:hover { transform: rotate(0) scale(1.03); z-index: 2; position: relative; }
 .photo-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: contrast(1.22) saturate(0.62); }
 .photo-grid .photo-trigger {
+  position: relative;
   border: 0;
   padding: 8px 8px 26px;
   cursor: zoom-in;
   font: inherit;
   text-align: left;
   color: inherit;
+}
+
+/* edge wear on the polaroid frames — scuffed paper, heavier at corners.
+   Overlay only: keeps box-shadows, tapes and photos intact. */
+.snap::after,
+.about-portrait::after,
+.flyer-photo::after,
+.project-photo::after,
+.photo-slot::after,
+.photo-grid .photo-trigger::after,
+.video-punk::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: url("../images/wear-overlay.png");
+  background-size: 100% 100%;
 }
 
 /* ---------- Reviews ---------- */

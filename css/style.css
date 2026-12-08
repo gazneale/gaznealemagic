@@ -132,14 +132,16 @@ a { color: inherit; }
 .tape {
   position: absolute;
   width: 130px; height: 34px;
-  /* layered ink so the tape reads as a real strip, not a flat block */
+  /* real tape: translucent strip, sheen across it, a couple of creases,
+     torn (not cut) short ends — the long edges stay straight */
   background:
-    linear-gradient(rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.2)),
-    rgba(232, 35, 47, 0.82);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
-  clip-path: polygon(1% 14%, 7% 2%, 19% 10%, 33% 0%, 47% 9%, 61% 1%, 76% 10%, 89% 2%, 99% 12%, 100% 84%, 93% 98%, 79% 90%, 64% 100%, 49% 91%, 35% 100%, 21% 92%, 8% 100%, 0% 86%);
+    linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.22) 42%, transparent 45%),
+    linear-gradient(65deg, transparent 58%, rgba(0, 0, 0, 0.18) 60%, transparent 63%),
+    linear-gradient(rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.12)),
+    rgba(232, 35, 47, 0.58);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  clip-path: polygon(2% 0%, 98% 2%, 100% 28%, 98% 52%, 100% 76%, 97% 100%, 40% 98%, 2% 100%, 0% 74%, 2% 48%, 0% 24%);
   z-index: 3;
-  opacity: 0.92;
 }
 
 /* ---------- Buttons ---------- */

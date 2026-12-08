@@ -31,19 +31,30 @@ body {
   overflow-x: hidden;
 }
 
-/* Photocopy grain + halftone over everything */
+/* Photocopy grain + halftone + scanlines over everything */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 50;
   pointer-events: none;
-  opacity: 0.55;
+  opacity: 0.75;
   background-image:
-    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1.4px),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 4px 4px, 140px 140px;
+    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1.4px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 4px);
+  background-size: 4px 4px, 140px 140px, 100% 4px;
   mix-blend-mode: overlay;
+}
+
+/* Uneven exposure — the edges of the copy come out darker */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 51;
+  pointer-events: none;
+  background: radial-gradient(ellipse 120% 90% at 50% 40%, transparent 58%, rgba(0, 0, 0, 0.45) 100%);
 }
 
 body.nav-open,
@@ -83,6 +94,8 @@ a { color: inherit; }
   text-transform: uppercase;
   color: var(--text);
   text-wrap: balance;
+  /* red plate slightly out of register — cheap-print misprint */
+  text-shadow: 3px 3px 0 rgba(232, 35, 47, 0.4);
 }
 .scream .slam { display: inline-block; transform: rotate(-2deg); color: var(--red); }
 .scream .box {
@@ -91,6 +104,8 @@ a { color: inherit; }
   color: #fff;
   padding: 0 0.18em;
   transform: rotate(1.5deg);
+  /* ghost of the red plate, offset */
+  box-shadow: 5px 5px 0 rgba(232, 35, 47, 0.35);
 }
 
 .section-title {
@@ -100,6 +115,7 @@ a { color: inherit; }
   text-transform: uppercase;
   color: var(--text);
   margin-bottom: 1.6rem;
+  text-shadow: 2px 2px 0 rgba(232, 35, 47, 0.35);
 }
 .section-title--light { color: var(--text); }
 
@@ -116,10 +132,14 @@ a { color: inherit; }
 .tape {
   position: absolute;
   width: 130px; height: 34px;
-  background: rgba(232, 35, 47, 0.85);
+  /* layered ink so the tape reads as a real strip, not a flat block */
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.2)),
+    rgba(232, 35, 47, 0.82);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
-  clip-path: polygon(2% 8%, 98% 0%, 100% 88%, 0% 100%);
+  clip-path: polygon(1% 14%, 7% 2%, 19% 10%, 33% 0%, 47% 9%, 61% 1%, 76% 10%, 89% 2%, 99% 12%, 100% 84%, 93% 98%, 79% 90%, 64% 100%, 49% 91%, 35% 100%, 21% 92%, 8% 100%, 0% 86%);
   z-index: 3;
+  opacity: 0.92;
 }
 
 /* ---------- Buttons ---------- */
@@ -315,7 +335,7 @@ a { color: inherit; }
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  filter: contrast(1.15) saturate(0.75);
+  filter: contrast(1.25) saturate(0.6);
 }
 .snap figcaption {
   font-family: var(--scrawl);
@@ -345,15 +365,15 @@ a { color: inherit; }
 .rip-top, .rip-bottom {
   position: absolute;
   left: 0; right: 0;
-  height: 26px;
+  height: 36px;
   background: var(--panel);
 }
 .rip-top {
-  top: -13px;
+  top: -18px;
   clip-path: polygon(0 62%, 4% 30%, 9% 58%, 14% 22%, 20% 52%, 26% 18%, 32% 50%, 38% 24%, 45% 55%, 52% 20%, 58% 52%, 64% 26%, 71% 56%, 77% 22%, 83% 52%, 89% 26%, 95% 56%, 100% 34%, 100% 100%, 0 100%);
 }
 .rip-bottom {
-  bottom: -13px;
+  bottom: -18px;
   clip-path: polygon(0 0, 100% 0, 100% 66%, 95% 34%, 89% 62%, 83% 28%, 77% 58%, 71% 24%, 64% 54%, 58% 22%, 52% 56%, 45% 26%, 38% 58%, 32% 24%, 26% 52%, 20% 20%, 14% 54%, 9% 28%, 4% 58%, 0 40%);
 }
 
@@ -373,7 +393,12 @@ a { color: inherit; }
 }
 
 /* ---------- About ---------- */
-.about-band { background: var(--panel); }
+.about-band {
+  background:
+    radial-gradient(ellipse 40% 55% at 82% 12%, rgba(255, 255, 255, 0.03), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 8% 88%, rgba(0, 0, 0, 0.3), transparent 62%),
+    var(--panel);
+}
 .about-grid {
   display: grid;
   grid-template-columns: minmax(280px, 400px) 1fr;
@@ -440,11 +465,24 @@ a { color: inherit; }
   position: relative;
   display: flex;
   flex-direction: column;
-  background: var(--panel);
+  /* toner smudge — panels are never one flat colour */
+  background:
+    radial-gradient(ellipse 55% 45% at 18% 8%, rgba(255, 255, 255, 0.04), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 88% 92%, rgba(0, 0, 0, 0.32), transparent 65%),
+    var(--panel);
   border: 3px solid var(--text);
   padding: 2.4rem 2rem 2.2rem;
   box-shadow: 8px 8px 0 0 var(--red);
   transition: transform 0.2s, box-shadow 0.2s;
+}
+/* second print pass, slightly out of register */
+.flyer::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 2px solid rgba(241, 236, 228, 0.09);
+  transform: rotate(-0.5deg);
+  pointer-events: none;
 }
 .flyer:hover { transform: translate(-3px, -3px) rotate(-0.4deg); box-shadow: 12px 12px 0 0 var(--red); }
 .flyer--tilt { transform: rotate(0.7deg); }
@@ -480,7 +518,7 @@ a { color: inherit; }
   transform: rotate(-1.5deg);
 }
 .flyer-photo img,
-.photo-slot img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: contrast(1.12) saturate(0.8); }
+.photo-slot img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: contrast(1.22) saturate(0.62); }
 .flyer .lead { color: var(--text); margin-bottom: 0.9rem; }
 .flyer .desc { color: var(--muted); margin-bottom: 1.3rem; }
 .flyer ul,
@@ -497,16 +535,25 @@ a { color: inherit; }
 .flyer .btn { margin-top: auto; align-self: flex-start; }
 
 /* ---------- Projects ---------- */
-.projects-band { background: var(--panel); }
+.projects-band {
+  background:
+    radial-gradient(ellipse 45% 50% at 20% 80%, rgba(255, 255, 255, 0.03), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 15%, rgba(0, 0, 0, 0.3), transparent 62%),
+    var(--panel);
+}
 .projects-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2.4rem;
 }
 .project {
+  position: relative;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
+  background:
+    radial-gradient(ellipse 55% 45% at 82% 10%, rgba(255, 255, 255, 0.035), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 12% 90%, rgba(0, 0, 0, 0.3), transparent 65%),
+    var(--bg);
   border: 3px dashed var(--edge);
   padding: 1.8rem 1.6rem 2rem;
   transition: border-color 0.2s, transform 0.2s;
@@ -519,7 +566,7 @@ a { color: inherit; }
   box-shadow: 0 14px 30px rgba(0,0,0,0.5);
   transform: rotate(1.2deg);
 }
-.project-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: contrast(1.1) saturate(0.8); }
+.project-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: contrast(1.18) saturate(0.65); }
 .project h3 { font-family: var(--headline); font-size: 1.5rem; text-transform: uppercase; margin-bottom: 0.6rem; }
 .project p { color: var(--muted); margin-bottom: 1.5rem; }
 .project .btn { margin-top: auto; align-self: flex-start; }
@@ -586,7 +633,7 @@ a { color: inherit; }
 .photo-grid > *:nth-child(even) { transform: rotate(1.2deg); }
 .photo-grid > *:nth-child(3n) { transform: rotate(-0.6deg); }
 .photo-grid > *:hover { transform: rotate(0) scale(1.03); z-index: 2; position: relative; }
-.photo-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: contrast(1.12) saturate(0.8); }
+.photo-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: contrast(1.22) saturate(0.62); }
 .photo-grid .photo-trigger {
   border: 0;
   padding: 8px 8px 26px;
@@ -597,7 +644,12 @@ a { color: inherit; }
 }
 
 /* ---------- Reviews ---------- */
-.reviews-band { background: var(--panel); }
+.reviews-band {
+  background:
+    radial-gradient(ellipse 40% 55% at 15% 15%, rgba(255, 255, 255, 0.03), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 90% 85%, rgba(0, 0, 0, 0.3), transparent 62%),
+    var(--panel);
+}
 .reviews-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -605,7 +657,11 @@ a { color: inherit; }
 }
 .review-card,
 .reviews-card {
-  background: var(--bg);
+  position: relative;
+  background:
+    radial-gradient(ellipse 50% 40% at 15% 12%, rgba(255, 255, 255, 0.04), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 85% 90%, rgba(0, 0, 0, 0.3), transparent 65%),
+    var(--bg);
   border: 3px solid var(--text);
   padding: 2.2rem 1.8rem;
   box-shadow: 7px 7px 0 0 rgba(232, 35, 47, 0.7);
@@ -613,6 +669,15 @@ a { color: inherit; }
   display: flex;
   flex-direction: column;
   margin: 0;
+}
+.review-card::before,
+.reviews-card::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 2px solid rgba(241, 236, 228, 0.09);
+  transform: rotate(0.5deg);
+  pointer-events: none;
 }
 .review-card:nth-child(even),
 .reviews-card:nth-child(even) { transform: rotate(0.8deg); box-shadow: 7px 7px 0 0 var(--red); }
@@ -645,20 +710,40 @@ a { color: inherit; }
   box-shadow: 8px 8px 0 0 rgba(253, 251, 245, 0.9);
 }
 .quip-punk blockquote,
-.reviews-quip blockquote { font-family: var(--headline); font-size: 1.4rem; text-transform: uppercase; }
+.reviews-quip blockquote {
+  font-family: var(--headline);
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+}
 .quip-punk figcaption,
 .reviews-quip figcaption { font-family: var(--scrawl); margin-top: 0.4rem; opacity: 0.9; }
 
 /* ---------- Booking ---------- */
 .form-punk,
 .book-form {
-  background: var(--panel);
+  position: relative;
+  /* folded photocopy: crease down the middle, toner smudges at the corners */
+  background:
+    linear-gradient(90deg, transparent 0 49.6%, rgba(0, 0, 0, 0.3) 49.85%, rgba(255, 255, 255, 0.05) 50.15%, transparent 50.4%),
+    radial-gradient(ellipse 55% 40% at 15% 10%, rgba(255, 255, 255, 0.04), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 88% 94%, rgba(0, 0, 0, 0.32), transparent 65%),
+    var(--panel);
   border: 3px solid var(--text);
   box-shadow: 10px 10px 0 0 var(--red);
   padding: 3rem 2.6rem;
   max-width: 860px;
   margin: 0 auto;
   transform: rotate(-0.4deg);
+}
+.form-punk::before,
+.book-form::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 2px solid rgba(241, 236, 228, 0.08);
+  transform: rotate(0.4deg);
+  pointer-events: none;
 }
 .form-head { text-align: center; margin-bottom: 2rem; }
 .form-head .scream { font-size: clamp(1.9rem, 4vw, 3rem); }

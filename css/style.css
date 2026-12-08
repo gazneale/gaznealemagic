@@ -20,6 +20,11 @@
 
   /* grime: fine irregular blotches, mostly near the edges (see headings) */
   --dirt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05 0.07' numOctaves='3' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.06 0 0 0 0 0.05 0 0 0 0 0.05 1.4 1.2 0 0 -1.6'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23d)'/%3E%3C/svg%3E");
+
+  /* erosion: large organic patches where the ink has worn away completely.
+     The transfer table snaps the alpha — solid ink with hard-edged eroded
+     spots, not soft fog. */
+  --erode: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='e'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.013 0.019' numOctaves='4' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2 2 0 0 -1.2'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 0 0.3 0.85 1 1 1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23e)'/%3E%3C/svg%3E");
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -102,8 +107,9 @@ a { color: inherit; }
 }
 
 /* dirt buildup in the ink: fill glyphs with cream + multiplied grime.
-   The grime rides the edges of the heading (like the reference texture):
-   dark at the left/right ends and top/bottom lines, clean in the middle. */
+   Edge-weighted: dark at the left/right ends and top/bottom lines.
+   Then an erosion mask eats large patches of ink away entirely
+   (the "DIRTY" text-effect look). */
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .scream,
   .landing-title,
@@ -118,6 +124,10 @@ a { color: inherit; }
     background-blend-mode: multiply, multiply, multiply;
     -webkit-background-clip: text;
     background-clip: text;
+    -webkit-mask-image: var(--erode);
+    mask-image: var(--erode);
+    -webkit-mask-size: 600px 600px;
+    mask-size: 600px 600px;
   }
   .quip-punk blockquote,
   .reviews-quip blockquote {
@@ -130,6 +140,10 @@ a { color: inherit; }
     background-blend-mode: multiply, multiply;
     -webkit-background-clip: text;
     background-clip: text;
+    -webkit-mask-image: var(--erode);
+    mask-image: var(--erode);
+    -webkit-mask-size: 480px 480px;
+    mask-size: 480px 480px;
   }
 }
 .scream .slam { display: inline-block; transform: rotate(-2deg); color: var(--red); }

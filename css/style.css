@@ -17,6 +17,9 @@
   --block: "Rubik Mono One", monospace;
   --type: "Special Elite", cursive;
   --scrawl: "Permanent Marker", cursive;
+
+  /* grime: small irregular blotches of dark, for dirt buildup on headlines */
+  --dirt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.045 0.06' numOctaves='3' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.06 0 0 0 0 0.05 0 0 0 0 0.05 1.3 1.1 0 0 -1.35'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23d)'/%3E%3C/svg%3E");
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -95,7 +98,32 @@ a { color: inherit; }
   color: var(--text);
   text-wrap: balance;
   /* red plate slightly out of register — cheap-print misprint */
-  text-shadow: 3px 3px 0 rgba(232, 35, 47, 0.4);
+  filter: drop-shadow(3px 3px 0 rgba(232, 35, 47, 0.4));
+}
+
+/* dirt buildup in the ink: fill glyphs with cream + multiplied grime */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .scream,
+  .landing-title,
+  .section-title {
+    color: transparent;
+    background-color: var(--text);
+    background-image: var(--dirt);
+    background-size: 300px 300px;
+    background-blend-mode: multiply;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .quip-punk blockquote,
+  .reviews-quip blockquote {
+    color: transparent;
+    background-color: #fff;
+    background-image: var(--dirt);
+    background-size: 240px 240px;
+    background-blend-mode: multiply;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
 }
 .scream .slam { display: inline-block; transform: rotate(-2deg); color: var(--red); }
 .scream .box {
@@ -115,7 +143,7 @@ a { color: inherit; }
   text-transform: uppercase;
   color: var(--text);
   margin-bottom: 1.6rem;
-  text-shadow: 2px 2px 0 rgba(232, 35, 47, 0.35);
+  filter: drop-shadow(2px 2px 0 rgba(232, 35, 47, 0.35));
 }
 .section-title--light { color: var(--text); }
 
@@ -142,6 +170,41 @@ a { color: inherit; }
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
   clip-path: polygon(2% 0%, 98% 2%, 100% 28%, 98% 52%, 100% 76%, 97% 100%, 40% 98%, 2% 100%, 0% 74%, 2% 48%, 0% 24%);
   z-index: 3;
+}
+
+/* each strip is stuck on by hand — no two identical */
+.snap-a .tape { width: 118px; transform: rotate(-7deg); }
+.snap-b .tape {
+  width: 150px;
+  transform: rotate(3deg);
+  background:
+    linear-gradient(75deg, transparent 36%, rgba(255, 255, 255, 0.22) 39%, transparent 42%),
+    linear-gradient(rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.16)),
+    rgba(232, 35, 47, 0.5);
+  clip-path: polygon(1% 4%, 99% 0%, 100% 20%, 98.5% 45%, 100% 70%, 99% 98%, 45% 100%, 3% 99%, 0% 78%, 1.5% 55%, 0% 30%);
+}
+.snap-c .tape {
+  width: 98px;
+  transform: rotate(-2deg);
+  background:
+    linear-gradient(140deg, transparent 30%, rgba(255, 255, 255, 0.18) 33%, transparent 37%),
+    rgba(232, 35, 47, 0.64);
+  clip-path: polygon(3% 2%, 97% 3%, 100% 40%, 98% 60%, 100% 90%, 96% 100%, 50% 97%, 4% 100%, 0% 60%, 2% 35%);
+}
+.about-portrait .tape {
+  width: 152px;
+  transform: rotate(-8deg);
+  background:
+    linear-gradient(100deg, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.16)),
+    rgba(232, 35, 47, 0.55);
+}
+.video-punk .tape {
+  width: 142px;
+  transform: rotate(6deg);
+  background:
+    linear-gradient(84deg, rgba(255, 255, 255, 0.16), rgba(0, 0, 0, 0.12)),
+    rgba(232, 35, 47, 0.6);
+  clip-path: polygon(1% 4%, 99% 0%, 100% 20%, 98.5% 45%, 100% 70%, 99% 98%, 45% 100%, 3% 99%, 0% 78%, 1.5% 55%, 0% 30%);
 }
 
 /* ---------- Buttons ---------- */
@@ -716,7 +779,7 @@ a { color: inherit; }
   font-family: var(--headline);
   font-size: 1.4rem;
   text-transform: uppercase;
-  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.3));
 }
 .quip-punk figcaption,
 .reviews-quip figcaption { font-family: var(--scrawl); margin-top: 0.4rem; opacity: 0.9; }

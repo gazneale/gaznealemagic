@@ -267,7 +267,23 @@ a { color: inherit; }
   inset: 0 0 auto 0;
   z-index: 100;
   background: var(--bg);
-  border-bottom: 3px solid var(--text);
+}
+/* torn paper edge hanging below the menu */
+.site-header::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 11px;
+  background: var(--text);
+  clip-path: polygon(
+    0 0, 100% 0, 100% 40%,
+    95% 65%, 90% 30%, 84% 70%, 78% 35%, 72% 78%, 66% 42%,
+    60% 85%, 54% 30%, 48% 68%, 42% 38%, 36% 82%, 30% 45%,
+    24% 88%, 18% 34%, 12% 72%, 6% 40%, 0 55%
+  );
+  pointer-events: none;
 }
 .ticker {
   background: var(--red);
